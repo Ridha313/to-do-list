@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced To-Do App</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js');
+}
+</script>
+
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="header">
+            <h1>To-Do List</h1>
+            <button id="themeToggle">🌙</button>
+        </div>
+
+        <!-- Search bar -->
+        <input id="searchInput" type="text" placeholder="Search tasks..." class="search">
+
+        <!-- Filters -->
+        <div class="filters">
+            <button data-filter="all" class="filterBtn active">All</button>
+            <button data-filter="active" class="filterBtn">Active</button>
+            <button data-filter="completed" class="filterBtn">Completed</button>
+        </div>
+
+        <!-- Input section -->
+        <div class="input-area">
+            <input id="taskInput" type="text" placeholder="Enter a task...">
+            
+            <select id="categorySelect">
+                <option value="Personal">Personal</option>
+                <option value="School">School</option>
+                <option value="Work">Work</option>
+            </select>
+
+            <input id="dueDate" type="date">
+
+            <button id="addBtn">Add</button>
+        </div>
+
+        <ul id="taskList"></ul>
+    </div>
+
+    <!-- Edit Modal -->
+    <div class="modal" id="editModal">
+        <div class="modal-content">
+            <h3>Edit Task</h3>
+
+            <input id="editInput" type="text">
+            
+            <select id="editCategory">
+                <option value="Personal">Personal</option>
+                <option value="School">School</option>
+                <option value="Work">Work</option>
+            </select>
+
+            <input id="editDue" type="date">
+
+            <button id="saveEdit">Save</button>
+            <button id="closeEdit">Cancel</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

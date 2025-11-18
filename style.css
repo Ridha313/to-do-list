@@ -1,0 +1,170 @@
+/* BASE */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    transition: 0.3s;
+}
+
+/* LIGHT / DARK THEMES */
+:root {
+    --bg: #f4f4f4;
+    --card: #fff;
+    --text: #000;
+    --accent: #007bff;
+}
+
+.dark {
+    --bg: #181818;
+    --card: #222;
+    --text: #fff;
+    --accent: #4a90e2;
+}
+
+/* CONTAINER */
+.container {
+    background: var(--card);
+    padding: 25px;
+    width: 450px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+
+/* HEADER */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#themeToggle {
+    padding: 8px 12px;
+    border: none;
+    background: var(--accent);
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* SEARCH */
+.search {
+    width: 100%;
+    padding: 10px;
+    margin: 15px 0;
+    border-radius: 8px;
+    border: 1px solid #aaa;
+}
+
+/* FILTER BUTTONS */
+.filters {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.filterBtn {
+    flex: 1;
+    margin: 0 5px;
+    padding: 8px;
+    background: var(--bg);
+    border: none;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+.filterBtn.active {
+    background: var(--accent);
+    color: white;
+}
+
+/* INPUT AREA */
+.input-area {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr auto;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+/* TASK STYLE */
+li {
+    background: var(--bg);
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: grab;
+}
+
+li.completed {
+    opacity: 0.5;
+    text-decoration: line-through;
+}
+
+.categoryTag {
+    padding: 3px 8px;
+    border-radius: 5px;
+    font-size: 12px;
+    color: white;
+    margin-left: 5px;
+}
+
+.cat-Personal { background: #6c5ce7; }
+.cat-School   { background: #00a8ff; }
+.cat-Work     { background: #e84118; }
+
+.due {
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+/* BUTTONS */
+.buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.editBtn {
+    background: orange;
+    color: white;
+    border: none;
+    padding: 6px;
+    border-radius: 5px;
+}
+
+.deleteBtn {
+    background: red;
+    color: white;
+    border: none;
+    padding: 6px;
+    border-radius: 5px;
+}
+
+/* MODAL */
+.modal {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6);
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: var(--card);
+    padding: 20px;
+    width: 300px;
+    border-radius: 10px;
+}
